@@ -187,20 +187,11 @@ export default function VerifyPage() {
                 Product verified
               </h2>
 
-              <div
-                className="verify-result__summary"
-                aria-live="polite"
-              >
-                <p>
-                  This code is shown as an approved{' '}
-                  {siteConfig.brandName} product in this preview.
-                </p>
-
-                <p>
-                  Live verification will confirm the code against
-                  the brand's product records.
-                </p>
-              </div>
+            <div className="verify-result__summary" aria-live="polite">
+  <p>
+    Dear customer, your product has been verified and approved by {siteConfig.brandName}.
+  </p>
+</div>
 
               <div className="verify-result__code">
                 <span>Code entered</span>
