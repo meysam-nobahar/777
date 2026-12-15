@@ -2,6 +2,9 @@ import { useRef, useState, type FormEvent } from 'react';
 import { siteConfig } from '../config/site';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
+const PREVIEW_NOTE =
+  'Preview mode. Results are illustrative and are not a live authenticity check.';
+
 export default function VerifyPage() {
   const [code, setCode] = useState('');
   const [checkedCode, setCheckedCode] = useState<string | null>(null);
@@ -11,7 +14,7 @@ export default function VerifyPage() {
 
   useDocumentMeta(
     `Verify Product | ${siteConfig.brandName}`,
-    'Use the Real 777 Labs product verification to check a product code.',
+    'Use the Real 777 Labs product verification preview to check a product code.',
     true,
   );
 
@@ -50,6 +53,16 @@ export default function VerifyPage() {
             Enter the product code supplied with the packaging to check it against the{' '}
             {siteConfig.brandName} product record.
           </p>
+
+          <div className="verify-preview" role="note">
+            <span className="verify-preview__label">Preview mode</span>
+            <p>{PREVIEW_NOTE}</p>
+          </div>
+
+          <p className="verify-intro__privacy">
+            The code stays in your browser. Nothing is sent or stored.
+          </p>
+        </div>
 
         <div className="verify-card">
           {checkedCode === null ? (
@@ -131,6 +144,10 @@ export default function VerifyPage() {
                 <span>Code entered</span>
                 <strong>{checkedCode}</strong>
               </div>
+
+              <p className="verify-result__preview">
+                Preview mode. This result does not confirm a physical product.
+              </p>
 
               <button className="button button--secondary verify-result__reset" type="button" onClick={handleReset}>
                 Verify another code
