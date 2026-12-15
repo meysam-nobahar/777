@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and caches
+*.log
+npm-debug.log*
+.vite/
+.eslintcache
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Vercel project link (personal, not part of the site)
+.vercel
+
+# Original scanned PDFs and working/intermediate files
+# The site uses only the extracted, optimized images in public/images.
+*.pdf
+tmp/
+raw/
+working/
