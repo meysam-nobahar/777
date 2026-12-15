@@ -10,6 +10,7 @@ export default function Header() {
   const onProductPage = location.pathname.startsWith('/products');
   const isHome = location.pathname === '/' && location.hash === '';
   const isProducts = onProductPage || location.hash === '#products';
+  const isVerify = location.pathname === '/verify';
   const isAbout = location.pathname === '/' && location.hash === '#about';
 
   // Close the mobile menu whenever the visitor moves to another page or section.
@@ -57,6 +58,13 @@ export default function Header() {
             aria-current={isProducts ? 'location' : undefined}
           >
             Products
+          </Link>
+          <Link
+            className={`site-nav__link${isVerify ? ' site-nav__link--active' : ''}`}
+            to="/verify"
+            aria-current={isVerify ? 'page' : undefined}
+          >
+            Verify Product
           </Link>
           <Link
             className={`site-nav__link${isAbout ? ' site-nav__link--active' : ''}`}
@@ -108,6 +116,15 @@ export default function Header() {
                   onClick={closeMenu}
                 >
                   Products
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className={`mobile-nav__link${isVerify ? ' mobile-nav__link--active' : ''}`}
+                  to="/verify"
+                  onClick={closeMenu}
+                >
+                  Verify Product
                 </Link>
               </li>
               <li>

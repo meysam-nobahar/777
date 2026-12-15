@@ -102,7 +102,13 @@ These were observed during review and were either cross-checked or deliberately 
 - **Disclaimer:** the earlier draft footer included `Product information is provided for reference and is not medical advice.`; it was removed at the client's request and is no longer present in the code. This differs from the initial brief and is recorded here so the change is traceable.
 - **Footer flag file:** `public/images/canada-flag.svg` was downloaded from Wikimedia Commons, `Flag of Canada (Pantone).svg` (public domain). It renders beside the footer label and is decorative (`aria-hidden`, empty `alt`) because the adjacent text already states `Made in Canada`.
 
-## 6. Items to confirm with the brand
+### 5.1 Product verification preview (client request, 15 December 2026)
+
+The client asked for a product-verification page and menu item for an internal test. The page at `/verify` and the **Verify Product** navigation links are implemented as an interface preview only. Any non-empty code shows an approved visual state so the layout and result state can be reviewed.
+
+This is not a live authenticity check. The page clearly says **Preview mode** in the introduction and in the result, states that results are illustrative, and includes a `noindex` robots tag. It does not send or store codes. The approved state is local-only and must not be used in production until a server-side registry of real product codes is connected, unknown codes return an unverified result, and the preview notices are removed at the same time. This limitation is intentional and should not be quietly removed.
+
+
 
 1. Which PRO artwork is current: the E/B batch and dates or the C batch and dates, and which side-panel copy is final.
 2. Whether Real / WIN is oil-based or water-based; the front and side carton text currently disagree.
@@ -115,7 +121,7 @@ These were observed during review and were either cross-checked or deliberately 
 
 The production build was served locally and exercised in real Chrome via Playwright at 360 × 800, 390 × 844, 768 × 1024 and 1440 × 1000. The following passed at every width:
 
-- Home page, all five product pages (direct navigation and reload), and both not-found variants.
+- Home page, all five product pages (direct navigation and reload), the verification preview, and both not-found variants.
 - All content images loaded; no image stretched (packaging cards use `object-fit: contain`, detail/hero images use intrinsic ratio).
 - No horizontal overflow, clipped text or out-of-viewport text.
 - Header products/about navigation, hero View Products button, card click, back-to-products link and not-found buttons.
@@ -123,5 +129,6 @@ The production build was served locally and exercised in real Chrome via Playwri
 - Keyboard first Tab reaches the skip link.
 - Hover on the primary button changes its background colour.
 - The About statement, footer `Made in Canada` label, Canadian flag image and removal of the disclaimer were confirmed.
+- The verification page shows the preview notice, blocks an empty code, shows the approved preview result for an entered code, displays the entered code, focuses the result heading, and resets to a focused empty form.
 - No console errors, page errors, failed requests or 4xx/5xx responses.
 - HTTP direct requests to `/`, each product path and an unknown path returned the app shell with status 200, confirming the SPA fallback used by Vercel rewrites.

@@ -5,6 +5,7 @@ import Header from './components/Header';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProductPage from './pages/ProductPage';
+import VerifyPage from './pages/VerifyPage';
 
 /**
  * Handles scrolling when a link changes the page or moves to a #section.
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/products" element={<Navigate to="/#products" replace />} />
           <Route path="/products/:slug" element={<ProductPage />} />
+          <Route path="/verify" element={<VerifyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

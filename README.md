@@ -32,6 +32,7 @@ npm run preview
 - `/products/real-deca` — Real / DECA, Nandrolone Decanoate, 250 mg/ml.
 - `/products/real-win` — Real / WIN, Stanozolol, 50 mg/ml.
 - `/products/real-equi` — Real / EQUI, Boldenone Undecylenate, 250 mg/ml.
+- `/verify` — product verification preview with a code input and an approved preview result.
 - Any other address shows the appropriate not-found page.
 
 There is no search, cart, checkout, account system, admin area or contact form. Header navigation collapses into a keyboard-accessible menu button below 768px.
@@ -136,6 +137,7 @@ src/
   components/ProductCard.tsx Home page product card
   pages/HomePage.tsx         Hero, product grid and About section
   pages/ProductPage.tsx      Product detail page with packaging image and table
+  pages/VerifyPage.tsx       Product verification preview with code input and result state
   pages/NotFoundPage.tsx     Generic 404 page (unknown product slugs use ProductPage's inline not-found state)
 README.md                    This file
 SOURCE_NOTES.md              PDF references, extracted facts, crop details and ambiguities
@@ -147,7 +149,13 @@ SOURCE_NOTES.md              PDF references, extracted facts, crop details and a
 - `--color-gold` (`#a8782d`) is decorative. Text and hover states use `--color-gold-strong` (`#8a6428`), which has at least 4.5:1 contrast on the light surfaces. `--color-muted` (`#626262`) is about 6.1:1 on white.
 - Type is Inter Variable, self-hosted through `@fontsource-variable/inter`, so no external font request is made.
 - There are no entrance animations, sliders, parallax, video, 3D, custom cursor or glass effects. Hover changes are simple colour transitions, and transitions are reduced under `prefers-reduced-motion`.
-- Layout was browser-tested at 360, 390, 768 and 1440 px: no horizontal scroll, visible keyboard focus, working mobile menu with Escape-to-close and focus return, all images loaded, direct product URLs and reloads work, and no console errors.
+- Layout was browser-tested at 360, 390, 768 and 1440 px: no horizontal scroll, visible keyboard focus, working mobile menu with Escape-to-close and focus return, all images loaded, direct product and verification URLs and reloads work, and no console errors.
+
+## Verification preview
+
+`/verify` is a front-end interface preview for the planned product-verification service. It accepts any non-empty code and shows the approved visual state so the brand can review the design. It is intentionally marked **Preview mode** on the page and in the result, and the route carries a `noindex` robots tag so it is not presented as a live authenticity check in search results.
+
+The preview does not send or store codes and does not query a product registry. Before this page is used publicly as a real verification service, replace the local submit handler in `src/pages/VerifyPage.tsx` with a server-side lookup against unique codes from the brand, return an unverified state for unknown codes, and remove the preview notices only when that live check is in place. Do not make every code pass in production.
 
 ## Content policy for future edits
 

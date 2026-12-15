@@ -16,6 +16,7 @@ export default function Footer() {
           <nav className="site-footer__nav" aria-label="Footer">
             <Link to="/">Home</Link>
             <Link to="/#products">Products</Link>
+            <Link to="/verify">Verify Product</Link>
             <Link to="/#about">About</Link>
           </nav>
         </div>
